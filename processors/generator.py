@@ -18,7 +18,7 @@ class Generator:
 
     def generate(self):
         """
-        Generates
+        Generates a crosswalk file for the configured year.
         """
         logger.info("Loading and preparing QPP EUC counties")
         euc_counties = self.load_qpp_euc_counties()  # contains county name
