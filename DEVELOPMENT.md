@@ -81,3 +81,28 @@ The column definitions are:
 ### euc_counties_zip_crosswalk.csv
 This file in `data` folder contains the counties identified in EUC along with zipcodes.
 
+## Pre-commit Hooks
+
+This project uses [pre-commit](https://pre-commit.com/) to enforce code quality checks before each commit.
+
+### Setup
+
+Install pre-commit and register the hooks with git:
+
+```sh
+pip install pre-commit
+pre-commit install
+```
+
+### Run manually against all files
+
+```sh
+pre-commit run --all-files
+```
+
+Hooks configured:
+
+- `qpp-baseline` — QPP DevOps centralized baseline checks
+- `check-yaml` — validates YAML file syntax
+- `end-of-file-fixer` — ensures files end with a newline
+- `trailing-whitespace` — removes trailing whitespace
