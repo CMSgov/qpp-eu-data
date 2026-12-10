@@ -14,7 +14,7 @@ def main():
     )
 
     config = Config()
-    years = list(config.get('generator'))  # type: ignore
+    years = list(config.get("generator"))  # type: ignore
     default_year = max(years)
 
     parser = argparse.ArgumentParser(
@@ -38,5 +38,5 @@ def main():
     logger.info("Crosswalk generation completed for year %s", args.year)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
