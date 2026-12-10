@@ -1,16 +1,18 @@
 import argparse
-import logging as logger
+import logging
 
 from processors.generator import Generator
 from processors.utils import Config
 
-logger.basicConfig(
-    level="INFO",
-    format="%(levelname).1s %(asctime)s %(filename)s:%(lineno)s [%(funcName)s] %(message)s",
-)
+logger = logging.getLogger(__name__)
 
 
 def main():
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(levelname)s %(filename)s:%(lineno)s %(message)s",
+    )
+
     config = Config()
     years = list(config.get('generator'))  # type: ignore
     default_year = max(years)
@@ -31,7 +33,9 @@ def main():
     )
 
     args = parser.parse_args()
+    logger.info("Starting crosswalk generation for year %s", args.year)
     Generator(config, args.year).generate()
+    logger.info("Crosswalk generation completed for year %s", args.year)
 
 
 if __name__ == '__main__':

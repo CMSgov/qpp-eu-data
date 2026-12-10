@@ -20,24 +20,30 @@ class Generator:
         """
         Generates
         """
+        logger.info("Loading and preparing QPP EUC counties")
         euc_counties = self.load_qpp_euc_counties()  # contains county name
+        logger.info("Loading and preparing Census counties")
         census_counties = (
             self.load_census_counties()
         )  # contains county name and fips
+        logger.info("Loading and preparing HUD county-to-ZIP crosswalk")
         hud_crosswalk = (
             self.load_hud_county_zip()
         )  # contains county-fips and zipcode
 
         # state, county, county-fips
+        logger.info("Matching EUC counties to Census county FIPS codes")
         euc_counties_fips = euc_counties.merge(
             census_counties, on=["state_code", "county_name"], how="left"
         )
 
         # state, county, county_fips, zipcode
+        logger.info("Matching county FIPS codes to HUD ZIP codes")
         county_zip_crosswalk = euc_counties_fips.merge(
             hud_crosswalk, on=["county_fips"], how="left"
         )
         # state, county , zipcode
+        logger.info("Preparing crosswalk output columns")
         county_zip_crosswalk.drop(
             columns=["county_fips", "hud_state_code"], axis=1, inplace=True
         )
@@ -49,9 +55,10 @@ class Generator:
         data_folder = f'{self.config.get("data.folder")}/{self.year}/'
         FileUtils.mkdirs(FileUtils.absolute_path(data_folder))
         csv_filename = self.config.get("data.filename")
-        df.to_csv(
-            FileUtils.absolute_path(data_folder, csv_filename), index=False
-        )
+        output_file = FileUtils.absolute_path(data_folder, csv_filename)
+        logger.info("Writing %s crosswalk rows to %s", len(df), output_file)
+        df.to_csv(output_file, index=False)
+        logger.info("Published crosswalk to %s", output_file)
 
     def load_df(self, key):
         staging_folder = self.config.get("staging.folder")
@@ -64,6 +71,7 @@ class Generator:
         file = FileUtils.absolute_path(
             f"{staging_folder}/{self.year}/", c.get("filename")
         )
+        logger.info("Reading %s data from %s (format: %s)", key, file, format)
         df = None
         if format == "csv":
             df = pd.DataFrame(pd.read_csv(file, usecols=fields, dtype=dtypes))
@@ -87,6 +95,7 @@ class Generator:
             df = df.astype(str)
             if c.get("rename_columns"):
                 df.rename(columns=c.get("rename_columns"), inplace=True)
+            logger.info("Loaded %s rows for %s", len(df), key)
         return df
 
     def load_census_counties(self):
