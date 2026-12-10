@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json-schema.org/draft/2020-12/schema#",
+  "title": "QPP EU Data configuration",
+  "description": "Configuration for scanning and generating EUC data.",
+  "type": "object",
+  "properties": {
+    "settings": {
+      "deprecated": true,
+      "description": "General catch-all for additional settings",
+      "type": "object",
+      "properties": {
+        "pr_since_months": {
+          "description": "Number of months to look back for pull requests.",
+          "type": "integer"
+        }
+      }
+    },
+    "scanner": {
+      "deprecated": true,
+      "description": "Settings for scanning the resource library.",
+      "type": "object",
+      "properties": {
+        "repo": {
+          "description": "GitHub repository.",
+          "type": "string"
+        },
+        "org_name": {
+          "description": "GitHub organization name.",
+          "type": "string"
+        },
+        "resource_lib_url": {
+          "description": "Resource library URL.",
+          "type": "string"
+        },
+        "search_title": {
+          "description": "Document title to search for.",
+          "type": "string"
+        },
+        "slack_notify_channels": {
+          "description": "Slack channels to notify.",
+          "type": ["array", "null"],
+          "items": {
+            "type": "string"
+          }
+        },
+        "factsheet_metadata": {
+          "description": "Fact sheet metadata.",
+          "type": "string"
+        },
+        "last_update_duration": {
+          "description": "Number of days to look back for updates.",
+          "type": "integer"
+        }
+      }
+    },
+    "github": {
+      "deprecated": true,
+      "description": "GitHub API settings.",
+      "type": "object",
+      "properties": {
+        "search_api_threshold": {
+          "description": "GitHub search API threshold.",
+          "type": "integer"
+        },
+        "search_api_delay": {
+          "description": "GitHub search API delay.",
+          "type": "integer"
+        }
+      }
+    },
+    "staging": {
+      "description": "Staging data settings.",
+      "type": "object",
+      "properties": {
+        "folder": {
+          "description": "Folder in which files are staged for processing. Must exist in the root directory of the repository.",
+          "type": "string"
+        }
+      }
+    },
+    "data": {
+      "description": "Generated data settings.",
+      "type": "object",
+      "properties": {
+        "folder": {
+          "description": "Folder in which generated data will be stored.",
+          "type": "string"
+        },
+        "filename": {
+          "description": "The name of the crosswalk file emitted by the generator.",
+          "type": "string"
+        }
+      }
+    },
+    "generator": {
+      "description": "Annual generator configuration.",
+      "type": "object",
+      "patternProperties": {
+        "^[0-9]{4}$": {
+          "description": "Inputs for a specific year.",
+          "type": "object",
+          "properties": {
+            "qpp_euc_policy": {
+              "$ref": "#/$defs/inputFile"
+            },
+            "qpp_euc_counties": {
+              "$ref": "#/$defs/inputFile"
+            },
+            "census_gov_counties": {
+              "$ref": "#/$defs/inputFile"
+            },
+            "udh_county_zip_crosswalk": {
+              "$ref": "#/$defs/inputFile"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "inputFile": {
+      "description": "Input file settings",
+      "type": "object",
+      "properties": {
+        "filename": {
+          "description": "The file name of the file to process",
+          "type": "string"
+        },
+        "format": {
+          "description": "Expected format of the input file",
+          "type": "string",
+          "oneOf": [
+            { "const": "psv", "description": "A pipe-separated values file." },
+            { "const": "xlsx", "description": "An Excel spreadsheet." },
+            { "const": "pdf", "description": "A PDF document." },
+            { "const": "csv", "description": "A comma-separated values file." },
+            { "const": "tsv", "description": "A tab-separated values file." },
+            { "const": "docx", "description": "A Microsoft Word document." }
+          ]
+        },
+        "fields": {
+          "description": "Columns to read from the input.",
+          "type": ["array", "null"],
+          "items": {
+            "type": "string"
+          }
+        },
+        "rename_columns": {
+          "description": "Mappings from input column names to output column names.",
+          "type": ["object", "null"],
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required":[
+        "filename",
+        "format",
+        "fields",
+        "rename_columns"
+      ]
+    }
+  },
+  "required": [
+    "staging",
+    "data",
+    "generator"
+  ]
+}
