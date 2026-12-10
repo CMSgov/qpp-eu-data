@@ -16,7 +16,7 @@ def main():
     default_year = max(years)
 
     parser = argparse.ArgumentParser(
-        prog="qpp-eu-data Crosswalk Generator",
+        prog="Crosswalk Generator",
         description=(
             "Combines the files configured in `config.yaml` into a crosswalk "
             "file for the given year."
