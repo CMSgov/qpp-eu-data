@@ -161,7 +161,7 @@ generator:
   '2026':
     qpp_euc_policy:
       filename: 2026-MIPS-Automatic-EUC-Policy_CMS Review.docx
-      format: pdf
+      format: docx
       fields:
       rename_columns:
     qpp_euc_counties:
