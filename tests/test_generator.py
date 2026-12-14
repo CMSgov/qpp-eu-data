@@ -41,10 +41,26 @@ class TestIntaker(TestCase):
         Ensure that the hardcoded euc counties is not accidentally modified.
         :return:
         """
-        year_count_pairs = [(2022, 220), (2023, 108), (2024, 338)]
+        year_count_pairs = [
+            (2022, 220),
+            (2023, 108),
+            (2024, 338),
+            (2025, 23),
+            (2026, 57),
+        ]
         for year, expected_count in year_count_pairs:
-            generator = Generator(self.config, year)
-            df = generator.load_df("qpp_euc_counties")
-            cnt = df.shape[0]
-            self.assertEqual(expected_count, cnt, f'the count must be same ({expected_count}, {cnt})')
-            self.assertEqual(2, df.shape[1], f'the columns must be same (2,{df.shape[1]})')
+            with self.subTest(year=year):
+                generator = Generator(self.config, year)
+                df = generator.load_df("qpp_euc_counties")
+                if df is None:
+                    self.fail(f"DataFrame for year {year} is None")
+
+                cnt = df.shape[0]
+                self.assertEqual(
+                    expected_count,
+                    cnt,
+                    f"the count must be same ({expected_count}, {cnt})",
+                )
+                self.assertEqual(
+                    2, df.shape[1], f"the columns must be same (2,{df.shape[1]})"
+                )
