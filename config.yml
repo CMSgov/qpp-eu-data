@@ -145,3 +145,38 @@ generator:
         ZIP: zipcode
         COUNTY: county_fips
         USPS_ZIP_PREF_STATE: hud_state_code
+  '2026':
+    qpp_euc_policy:
+      filename: 2026-MIPS-Automatic-EUC-Policy_CMS Review.docx
+      format: docx
+      fields:
+      rename_columns:
+    qpp_euc_counties:
+      filename: euc_counties.csv
+      format: csv
+      fields:
+        - state_code
+        - county_name
+      rename_columns:
+    census_gov_counties:
+      filename: 2026_Gaz_counties_national.txt
+      format: psv
+      fields:
+        - USPS
+        - GEOID
+        - NAME
+      rename_columns:
+        USPS: state_code
+        NAME: county_name
+        GEOID: county_fips
+    udh_county_zip_crosswalk:
+      filename: COUNTY-ZIP_062026.xlsx
+      format: xlsx
+      fields:
+        - geoid
+        - county
+        - state
+      rename_columns:
+        geoid: zipcode
+        county: county_fips
+        state: hud_state_code
