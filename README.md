@@ -8,39 +8,13 @@ This repository publishes the county-zipcode crosswalk data in various machine-r
 Refer [Developer Guide](./DEVELOPMENT.md) for more information.
 
 ## EUC Zipcode Crosswalk Publications
+
 | File                                                                                  | Details                                      |
 |---------------------------------------------------------------------------------------|----------------------------------------------|
 | [2022\euc_county_zipcode_crosswalk.csv](./data/2022/euc_county_zipcode_crosswalk.csv) | The 2022 EUC County Zipcode Crosswalk file.  |
 | [2023\euc_county_zipcode_crosswalk.csv](./data/2023/euc_county_zipcode_crosswalk.csv) | The 2023 EUC County Zipcode Crosswalk file.  |
 | [2024\euc_county_zipcode_crosswalk.csv](./data/2024/euc_county_zipcode_crosswalk.csv) | The 2024 EUC County Zipcode Crosswalk file.  |
 | [2025\euc_county_zipcode_crosswalk.csv](./data/2025/euc_county_zipcode_crosswalk.csv) | The 2024 EUC County Zipcode Crosswalk file.  |
-
-
-
-### Pre-commit Hooks
-
-This project uses [pre-commit](https://pre-commit.com/) to enforce code quality checks before each commit.
-
-###### Setup
-
-Install pre-commit and register the hooks with git:
-
-```sh
-pip install pre-commit
-pre-commit install
-```
-
-###### Run manually against all files
-
-```sh
-pre-commit run --all-files
-```
-
-Hooks configured:
-- `qpp-baseline` — QPP DevOps centralized baseline checks
-- `check-yaml` — validates YAML file syntax
-- `end-of-file-fixer` — ensures files end with a newline
-- `trailing-whitespace` — removes trailing whitespace
 
 ## Want to Contribute?
 
